@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from uuid import UUID
 from sqlalchemy.orm import Session
+from scripts.guard import ensure_not_prod
 
 from app.schemas.post import PostDraftCreate,PostResponse
 
@@ -19,6 +20,7 @@ def create_post_draft (
     payload:PostDraftCreate,
     db: Session = Depends(get_db),
 ):
+    ensure_not_prod()
     content = create_draft(db, payload)
     return { "id":content.id}
 
