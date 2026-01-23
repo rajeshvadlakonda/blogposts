@@ -1,5 +1,6 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+[API](#api)
 ## Getting Started
 
 First, run the development server:
@@ -14,23 +15,34 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+-- GET /posts/{slug}
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+curl -X GET http://127.0.0.1:8000/api/posts/new1
+```
 
-## Learn More
+-- POST /posts/{id}/publish
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+curl -X POST http://127.0.0.1:8000/api/posts/42c1024e-90a0-4279-930e-94e60767fd2b/publish \
+  -H "Content-Type: application/json" \
+  -d ''
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+-- POST /posts/draft
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+curl -X POST http://127.0.0.1:8000/api/posts/draft \
+  -H "Content-Type: application/json" \
+  -d '{                                
+    "title": "Size Test",
+    "slug": "slug23",
+    "body": "Hello this is raj, and this a pilot test to a blog and an attempt to make the content to be decalred/submited elongated for test perpose. hhhhhhhhhwerein Ive punctuation mistaked and spelling tooo. I think thats it for me now, will see you next time"
+  }'
+```
 
-## Deploy on Vercel
+[What is this website about?](#project-summary)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Summary

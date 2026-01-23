@@ -1,6 +1,7 @@
 import uuid  
 import markdown
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import SQLAlchemyError
 from app.models.content import Content,ContentVersion
 
 
@@ -38,23 +39,53 @@ def publish_post(db:Session, content_id):
     return content
 
 def get_post_by_slug(db:Session, slug:str):
-    version = (
-        db.query(ContentVersion)
-            .join(Content, Content.id == ContentVersion.content_id)
-            .filter(
-                ContentVersion.slug==slug,
-                Content.status == 'published',
-            )
-            .first()
-    )
+    try:
+        
+        version = (
+            db.query(ContentVersion)
+                .join(Content, Content.id == ContentVersion.content_id)
+                .filter(
+                    ContentVersion.slug==slug,
+                    Content.status == 'published',
+                )
+                .first()
+        )
+    except SQLAlchemyError:
+        raise
+        
 
     if not version:
         return None
 
-    html=markdown.markdown(version.body)
 
     return{
         "title": version.title,
         "slug": version.slug,
-        "html": html,
+        "body": version.body,  
+        "created_at": version.created_at,
+        "tags": version.tags or [],
     }
+
+def list_published_posts(db: Session):
+    rows = (
+        db.query(
+            ContentVersion.title,
+            ContentVersion.slug,
+            ContentVersion.created_at,
+            ContentVersion.tags,
+        )
+        .join(Content, Content.id == ContentVersion.content_id)
+        .filter(Content.status == "published")
+        .order_by(ContentVersion.created_at.desc())
+        .all()
+    )
+
+    return [
+        {
+            "title": row.title,
+            "slug": row.slug,
+            "date": row.created_at.date().isoformat(),
+            "tags": row.tags or [],
+        }
+        for row in rows
+    ]    
