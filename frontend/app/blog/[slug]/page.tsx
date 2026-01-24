@@ -1,12 +1,5 @@
-import { notFound } from "next/navigation"
-import { posts } from "./sample_posts"
 import ReactMarkdown from "react-markdown"
 
-type Post = {
-  title: string,
-  slug: string,
-  html: string
-}
 
 export async function fetchPost(slug: string) {
   const res = await fetch(
@@ -35,7 +28,7 @@ export default async function BlogPage({
 }: PageProps) {
   const { slug } = await params
   const post = await fetchPost(slug)
-  console.log(post)
+
   return (
     // <article className="prose mx-auto py-12">
     //     <h1>{post.title}</h1>
@@ -84,11 +77,3 @@ export default async function BlogPage({
 
 import { Navigation } from "@/components/navigation"
 import Link from "next/link"
-
-
-export async function generateStaticParams() {
-  return Object.keys(posts).map((slug) => ({
-    slug,
-  }))
-}
-
