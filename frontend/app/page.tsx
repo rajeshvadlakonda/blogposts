@@ -1,3 +1,4 @@
+import { fetchSafe } from "./lib/fetchSafe"
 export const revalidate = 10
 
 import { Navigation } from "@/components/navigation"
@@ -23,7 +24,12 @@ type Post = {
 
 
 export default async function HomePage() {
-const posts = await getPosts()
+// const posts = await getPosts()
+  const posts = await fetchSafe(
+    `${process.env.API_URL}/api/posts`,
+    undefined,
+    []
+  )
   return (
     <main className="mx-auto max-w-2xl px-6 py-12">
       <header className="mb-12">
